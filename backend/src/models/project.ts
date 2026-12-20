@@ -69,5 +69,6 @@ Project.init(
   {
     sequelize,
     tableName: "projects",
+    timestamps: false
   }
 );

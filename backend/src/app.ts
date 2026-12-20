@@ -1,5 +1,14 @@
-import express, { type Express } from 'express'
+import express, { type Express } from "express";
 
-const app: Express = express()
+import projectRoutes from "./modules/project/routes"
+import { errorMiddleware } from "./middlewares/error"
 
-export default app
+const app: Express = express();
+
+app.use(express.json());
+
+app.use("/api/projects", projectRoutes);
+
+app.use(errorMiddleware);
+
+export default app;
