@@ -1,6 +1,6 @@
 import { sequelize } from "../../config/db";
 import { projectRepository } from "./repository";
-import { AppError } from "../../errors/AppError";
+import { AppError } from "../../errors/app-error";
 
 import type { CreateProjectDto, UpdateProjectDto } from "./schema";
 
