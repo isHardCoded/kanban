@@ -1,8 +1,23 @@
-import 'dotenv/config'
 import app from './app'
+import { env } from './config/env'
+import { sequelize } from './config/db';
+import "./models/associations"
 
-const port = Number(process.env.PORT ?? 3000)
+async function start() {
+  try {
+    await sequelize.authenticate();
 
-app.listen(port, () => {
-	console.log(`Server started on port ${port}`)
-})
+    await sequelize.sync();
+
+    console.log("Database connected");
+
+    app.listen(env.PORT, () => {
+      console.log(`Server running on port ${env.PORT}`);
+    });
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+}
+
+start();
