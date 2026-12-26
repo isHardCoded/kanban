@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/sidebar"
 import { MoreHorizontalIcon, FolderIcon, ArrowRightIcon, Trash2Icon, FrameIcon } from "lucide-react"
 import { Project } from "@app/shared"
+import { projectService } from "@/services/project"
 
 export function NavProjects({
   projects,
@@ -27,6 +28,7 @@ export function NavProjects({
   projects: Project[]
 }) {
   const { isMobile, setOpenMobile } = useSidebar()
+
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>Projects</SidebarGroupLabel>
@@ -63,7 +65,7 @@ export function NavProjects({
                   <span>Share Project</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">
+                <DropdownMenuItem onClick={() => handleDelete(item.id)} variant="destructive">
                   <Trash2Icon />
                   <span>Delete Project</span>
                 </DropdownMenuItem>
