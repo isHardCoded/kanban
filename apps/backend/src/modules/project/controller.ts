@@ -5,7 +5,7 @@ import {
   createProjectSchema,
   updateProjectSchema,
   projectIdSchema,
-} from "./schema";
+} from "@app/shared";
 
 import { projectService } from "./service";
 

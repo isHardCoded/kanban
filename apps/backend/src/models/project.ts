@@ -1,19 +1,19 @@
-
 import {
   Model,
   DataTypes,
   InferAttributes,
   InferCreationAttributes,
   CreationOptional,
+  NonAttribute,
 } from "sequelize";
 
-import { sequelize } from "../config/db";
+import {
+  projectStatuses,
+  type ProjectStatus,
+} from "@app/shared";
 
-export type ProjectStatus =
-  | "in_progress"
-  | "planned"
-  | "paused"
-  | "completed";
+import { sequelize } from "../config/db";
+import type { User } from "./user";
 
 export class Project extends Model<
   InferAttributes<Project>,
@@ -25,6 +25,8 @@ export class Project extends Model<
   declare status: CreationOptional<ProjectStatus>;
   declare startDate: string;
   declare endDate: string | null;
+
+  declare users?: NonAttribute<User[]>;
 }
 
 Project.init(
@@ -46,12 +48,7 @@ Project.init(
     },
 
     status: {
-      type: DataTypes.ENUM(
-        "in_progress",
-        "planned",
-        "paused",
-        "completed"
-      ),
+      type: DataTypes.ENUM(...projectStatuses),
       allowNull: false,
       defaultValue: "planned",
     },
@@ -69,6 +66,6 @@ Project.init(
   {
     sequelize,
     tableName: "projects",
-    timestamps: false
+    timestamps: false,
   }
 );

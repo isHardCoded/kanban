@@ -2,7 +2,10 @@ import { sequelize } from "../../config/db";
 import { projectRepository } from "./repository";
 import { AppError } from "../../errors/app-error";
 
-import type { CreateProjectDto, UpdateProjectDto } from "./schema";
+import type {
+  CreateProjectData,
+  UpdateProjectData,
+} from "@app/shared";
 
 class ProjectService {
   async getAll() {
@@ -19,7 +22,7 @@ class ProjectService {
     return project;
   }
 
-  async create(data: CreateProjectDto) {
+  async create(data: CreateProjectData) {
     return sequelize.transaction(async (transaction) => {
       const userIds = [...new Set(data.userIds)];
 
@@ -58,7 +61,7 @@ class ProjectService {
     });
   }
 
-  async update(id: number, data: UpdateProjectDto) {
+  async update(id: number, data: UpdateProjectData) {
     return sequelize.transaction(async (transaction) => {
       const project = await projectRepository.findById(
         id,

@@ -14,7 +14,7 @@ export class User extends Model<
 > {
   declare id: CreationOptional<number>;
   declare name: string;
-  declare avatarUrl: string;
+  declare avatarUrl: string | null;
 }
 
 User.init(

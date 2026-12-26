@@ -4,7 +4,10 @@ import { Project } from "../../models/project";
 import { User } from "../../models/user";
 import { ProjectUser } from "../../models/project-user";
 
-import { CreateProjectDto, UpdateProjectDto } from "./schema";
+import type {
+  CreateProjectData,
+  UpdateProjectData,
+} from "@app/shared";
 
 class ProjectRepository {
   async findAll() {
@@ -50,7 +53,7 @@ class ProjectRepository {
   }
 
   async create(
-    data: CreateProjectDto,
+    data: CreateProjectData,
     transaction: Transaction,
   ) {
     const { userIds, ...projectData } = data;
@@ -62,7 +65,7 @@ class ProjectRepository {
 
   async update(
     project: Project,
-    data: UpdateProjectDto,
+    data: UpdateProjectData,
     transaction: Transaction,
   ) {
     const { userIds, ...projectData } = data;

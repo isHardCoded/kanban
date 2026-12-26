@@ -1,31 +1,27 @@
 import { z } from "zod";
+import { userSchema } from "./user";
 
-const projectStatuses = [
+export const projectStatuses = [
   "in_progress",
   "planned",
   "paused",
   "completed",
 ] as const;
 
-const dateSchema = z.string().refine((value) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return false;
-  }
+export const projectStatusSchema = z.enum(projectStatuses);
 
-  const date = new Date(`${value}T00:00:00.000Z`);
+export type ProjectStatus = z.infer<
+  typeof projectStatusSchema
+>;
 
-  return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
-  );
-}, "Некорректная дата");
+const dateSchema = z.iso.date();
 
 const projectFields = {
   title: z.string().trim().min(1).max(150),
 
   description: z.string().nullable().optional(),
 
-  status: z.enum(projectStatuses),
+  status: projectStatusSchema,
 
   startDate: dateSchema,
 
@@ -37,7 +33,9 @@ const projectFields = {
 export const createProjectSchema = z
   .object({
     ...projectFields,
-    status: z.enum(projectStatuses).default("planned"),
+
+    status: projectStatusSchema.default("planned"),
+
     userIds: z.array(z.number().int().positive()).default([]),
   })
   .superRefine((data, ctx) => {
@@ -51,9 +49,7 @@ export const createProjectSchema = z
   });
 
 export const updateProjectSchema = z
-  .object({
-    ...projectFields,
-  })
+  .object(projectFields)
   .partial()
   .superRefine((data, ctx) => {
     if (
@@ -69,10 +65,41 @@ export const updateProjectSchema = z
     }
   });
 
+export const projectSchema = z.object({
+  id: z.number().int().positive(),
+
+  title: z.string(),
+
+  description: z.string().nullable(),
+
+  status: projectStatusSchema,
+
+  startDate: dateSchema,
+
+  endDate: dateSchema.nullable(),
+
+  users: z.array(userSchema),
+});
+
 export const projectIdSchema = z.coerce
   .number()
   .int()
   .positive();
 
-export type CreateProjectDto = z.infer<typeof createProjectSchema>;
-export type UpdateProjectDto = z.infer<typeof updateProjectSchema>;
+export type Project = z.infer<typeof projectSchema>;
+
+export type CreateProjectDto = z.input<
+  typeof createProjectSchema
+>;
+
+export type CreateProjectData = z.output<
+  typeof createProjectSchema
+>;
+
+export type UpdateProjectDto = z.input<
+  typeof updateProjectSchema
+>;
+
+export type UpdateProjectData = z.output<
+  typeof updateProjectSchema
+>;
